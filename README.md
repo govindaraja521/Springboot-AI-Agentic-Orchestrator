@@ -4,7 +4,7 @@ An LLM-driven orchestrator for banking workflows. A customer types a request in 
 
 > Understand Intent. Orchestrate Workflows. Execute Banking Operations.
 
-This is a proof of concept. It uses synthetic data only and has no login: the customer is picked in the UI (or passed as `customerId`). Do not expose it to a network.
+This is a proof of concept. It uses synthetic data only and has no login: the customer is picked in the UI (or passed as `customerId`). 
 
 ![BankFlow AI architecture](docs/architecture.png)
 
