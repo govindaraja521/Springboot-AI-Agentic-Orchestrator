@@ -1,0 +1,14 @@
+[
+  {"query": "Show my account details and balance", "customer": "C001", "expectedTools": ["getCustomerAccounts"]},
+  {"query": "Show my profile, all my bank accounts and credit cards", "customer": "C002", "expectedTools": ["getCustomerProfile", "getCustomerAccounts", "getCustomerCreditCards"]},
+  {"query": "Show all my failed transactions from the last 30 days", "customer": "C001", "expectedTools": ["getFailedTransactions"]},
+  {"query": "Which failed transactions haven't been refunded?", "customer": "C001", "expectedTools": ["getFailedTransactions", "getRefundStatus"]},
+  {"query": "Show my latest credit card statement", "customer": "C003", "expectedTools": ["getCustomerStatements"]},
+  {"query": "Analyze my spending over the last three months", "customer": "C001", "expectedTools": ["analyzeSpending"]},
+  {"query": "Why did my payment fail?", "customer": "C001", "expectedTools": ["getFailedPaymentDetails"]},
+  {"query": "Find duplicate transactions", "customer": "C001", "expectedTools": ["findDuplicateTransactions"]},
+  {"query": "Show transactions above 10000", "customer": "C001", "expectedTools": ["getCustomerTransactions"]},
+  {"query": "What is the status of my refunds?", "customer": "C001", "expectedTools": ["listRefunds"]},
+  {"query": "Do I have any open disputes?", "customer": "C001", "expectedTools": ["getCustomerDisputes"]},
+  {"query": "Block my credit card ending in 1234", "customer": "C001", "expectedTools": ["blockCreditCard"]}
+]

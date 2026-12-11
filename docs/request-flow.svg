@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 800" width="1536" height="800" font-family="Segoe UI, Inter, Arial, sans-serif">
+<defs>
+<linearGradient id="hd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#071a3a"/><stop offset="1" stop-color="#1b4aa8"/></linearGradient>
+<linearGradient id="nv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12306a"/><stop offset="1" stop-color="#0a1f44"/></linearGradient>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0a1f44" flood-opacity="0.16"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b4aa8"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker>
+</defs>
+<rect width="1536" height="800" fill="#f4f7fc"/>
+<rect width="1536" height="84" fill="url(#hd)"/>
+<text x="30" y="42" font-size="28" font-weight="700" fill="#ffffff" text-anchor="start">Request Orchestration Flow</text>
+<text x="30" y="68" font-size="14.5" font-weight="400" fill="#bcd0f5" text-anchor="start">What happens between the customer pressing Send and the answer appearing</text>
+<rect x="24" y="104" width="232" height="640" rx="14" fill="#eaf2ff" stroke="#c7d3ea" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="24" y="104" width="232" height="40" rx="14" fill="url(#nv)"/><rect x="24" y="126" width="232" height="18" fill="url(#nv)"/>
+<text x="140" y="130" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="middle">Customer</text>
+<rect x="268" y="104" width="232" height="640" rx="14" fill="#eef6f3" stroke="#c7d3ea" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="268" y="104" width="232" height="40" rx="14" fill="url(#nv)"/><rect x="268" y="126" width="232" height="18" fill="url(#nv)"/>
+<text x="384" y="130" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="middle">Chat Service</text>
+<rect x="512" y="104" width="232" height="640" rx="14" fill="#e6efff" stroke="#c7d3ea" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="512" y="104" width="232" height="40" rx="14" fill="url(#nv)"/><rect x="512" y="126" width="232" height="18" fill="url(#nv)"/>
+<text x="628" y="130" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="middle">AI Orchestration</text>
+<rect x="756" y="104" width="232" height="640" rx="14" fill="#f3efff" stroke="#c7d3ea" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="756" y="104" width="232" height="40" rx="14" fill="url(#nv)"/><rect x="756" y="126" width="232" height="18" fill="url(#nv)"/>
+<text x="872" y="130" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="middle">LLM (OpenAI)</text>
+<rect x="1000" y="104" width="232" height="640" rx="14" fill="#fff6e6" stroke="#c7d3ea" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="1000" y="104" width="232" height="40" rx="14" fill="url(#nv)"/><rect x="1000" y="126" width="232" height="18" fill="url(#nv)"/>
+<text x="1116" y="130" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="middle">Banking Services</text>
+<rect x="1244" y="104" width="232" height="640" rx="14" fill="#f0f0f8" stroke="#c7d3ea" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="1244" y="104" width="232" height="40" rx="14" fill="url(#nv)"/><rect x="1244" y="126" width="232" height="18" fill="url(#nv)"/>
+<text x="1360" y="130" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="middle">Data</text>
+<rect x="40" y="170" width="200" height="84" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="64" cy="194" r="14" fill="#12306a"/>
+<text x="64" y="199" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="88" y="199" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Customer sends</text>
+<text x="54" y="222" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Types a request in the</text>
+<text x="54" y="238" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">chat UI and presses Send</text>
+<rect x="284" y="170" width="200" height="84" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="308" cy="194" r="14" fill="#12306a"/>
+<text x="308" y="199" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="332" y="199" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Chat API</text>
+<text x="298" y="222" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Validates the message,</text>
+<text x="298" y="238" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">opens the conversation</text>
+<rect x="528" y="170" width="200" height="84" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="552" cy="194" r="14" fill="#12306a"/>
+<text x="552" y="199" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="576" y="199" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Guards</text>
+<text x="542" y="222" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Customer exists, mask card</text>
+<text x="542" y="238" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">numbers, yes/cancel shortcut</text>
+<rect x="528" y="280" width="200" height="84" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="552" cy="304" r="14" fill="#12306a"/>
+<text x="552" y="309" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="576" y="309" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Build prompt</text>
+<text x="542" y="332" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Rules, recent history,</text>
+<text x="542" y="348" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">pending actions, tool list</text>
+<rect x="772" y="280" width="200" height="84" rx="12" fill="#ffffff" stroke="#b9b3ee" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="796" cy="304" r="14" fill="#5b4bc4"/>
+<text x="796" y="309" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="820" y="309" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">LLM decides</text>
+<text x="786" y="332" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Answers, or names the tools</text>
+<text x="786" y="348" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">and their arguments</text>
+<rect x="528" y="410" width="200" height="112" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="552" cy="434" r="14" fill="#12306a"/>
+<text x="552" y="439" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="576" y="439" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Tool runner</text>
+<text x="542" y="462" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Validate arguments, drop</text>
+<text x="542" y="478" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">customerId, run calls in</text>
+<text x="542" y="494" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">parallel, timeout, retry,</text>
+<text x="542" y="510" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">circuit breaker</text>
+<rect x="1016" y="410" width="200" height="112" rx="12" fill="#ffffff" stroke="#f0cf8a" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="1040" cy="434" r="14" fill="#b45309"/>
+<text x="1040" y="439" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<text x="1064" y="439" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Domain modules</text>
+<text x="1030" y="462" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Profile, Accounts, Cards,</text>
+<text x="1030" y="478" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Transactions, Statements,</text>
+<text x="1030" y="494" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Payments, Disputes.</text>
+<text x="1030" y="510" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Own-customer data only</text>
+<rect x="1260" y="410" width="200" height="112" rx="12" fill="#ffffff" stroke="#bdbbe0" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="1284" cy="434" r="14" fill="#5b4bc4"/>
+<text x="1284" y="439" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+<text x="1308" y="439" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">PostgreSQL</text>
+<text x="1274" y="462" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Business data,</text>
+<text x="1274" y="478" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">conversations,</text>
+<text x="1274" y="494" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">approvals, audit trail</text>
+<rect x="528" y="560" width="200" height="84" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="552" cy="584" r="14" fill="#12306a"/>
+<text x="552" y="589" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+<text x="576" y="589" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Results back</text>
+<text x="542" y="612" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Masked and size-limited,</text>
+<text x="542" y="628" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">sent to the LLM as data</text>
+<rect x="772" y="560" width="200" height="84" rx="12" fill="#ffffff" stroke="#b9b3ee" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="796" cy="584" r="14" fill="#5b4bc4"/>
+<text x="796" y="589" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+<text x="820" y="589" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">LLM writes answer</text>
+<text x="786" y="612" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Plain text from real</text>
+<text x="786" y="628" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">results, no invented numbers</text>
+<rect x="284" y="660" width="200" height="70" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="308" cy="684" r="14" fill="#12306a"/>
+<text x="308" y="689" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">11</text>
+<text x="332" y="689" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Save and stream</text>
+<text x="298" y="712" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Memory, audit, live events</text>
+<rect x="40" y="660" width="200" height="70" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="64" cy="684" r="14" fill="#12306a"/>
+<text x="64" y="689" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">12</text>
+<text x="88" y="689" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">UI renders</text>
+<text x="54" y="712" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Answer, tables, confirm card</text>
+<rect x="1260" y="170" width="200" height="84" rx="12" fill="#ffffff" stroke="#bdbbe0" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1274" y="199" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Conversation store</text>
+<text x="1274" y="222" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Messages and context</text>
+<text x="1274" y="238" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">per customer</text>
+<rect x="1260" y="560" width="200" height="84" rx="12" fill="#ffffff" stroke="#bdbbe0" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1274" y="589" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Status and audit</text>
+<text x="1274" y="612" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Executions, steps, token</text>
+<text x="1274" y="628" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">use, who called what</text>
+<path d="M240 212 H282" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M484 212 H526" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M628 254 V278" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M728 322 H770" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M820 364 V466 H730" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M728 490 H1014" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1216 466 H1258" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M628 522 V558" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M728 602 H770" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M912 560 V366" fill="none" stroke="#5b4bc4" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<path d="M872 644 V692 H486" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M284 695 H242" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="826" y="420" font-size="11.5" font-weight="600" fill="#1b4aa8" text-anchor="start">tool calls</text>
+<text x="922" y="392" font-size="11.5" font-weight="600" fill="#5b4bc4" text-anchor="start">more tools?</text>
+<text x="922" y="408" font-size="11.5" font-weight="600" fill="#5b4bc4" text-anchor="start">repeat up to 6x</text>
+<text x="760" y="484" font-size="11.5" font-weight="600" fill="#1b4aa8" text-anchor="start">calls module methods</text>
+<text x="640" y="548" font-size="11.5" font-weight="600" fill="#1b4aa8" text-anchor="start">results</text>
+<text x="540" y="684" font-size="11.5" font-weight="600" fill="#1b4aa8" text-anchor="start">final answer</text>
+<text x="24" y="780" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">Numbers show the order. Dashed line: the loop where the LLM asks for more tools. Solid lines: the main path.</text>
+</svg>

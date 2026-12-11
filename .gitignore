@@ -1,0 +1,55 @@
+# ─── Maven build output ───────────────────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# ─── Secrets & credentials — NEVER commit these ───────────────────────────────
+.env
+.env.*
+*.secret
+secrets.properties
+application-local.properties
+application-secrets.properties
+application-prod.properties
+
+# ─── IDE — IntelliJ IDEA ──────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ─── IDE — VS Code ────────────────────────────────────────────────────────────
+.vscode/
+
+# ─── IDE — Eclipse ────────────────────────────────────────────────────────────
+.classpath
+.project
+.settings/
+bin/
+
+# ─── OS artefacts ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── Spring Boot DevTools ─────────────────────────────────────────────────────
+.spring-boot-devtools.properties
+
+# Keys and certificates
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+id_rsa*
+
+# Local database dumps and JVM crash files
+*.dump
+*.bak
+hs_err_pid*

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 700" width="1536" height="700" font-family="Segoe UI, Inter, Arial, sans-serif">
+<defs>
+<linearGradient id="hd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#071a3a"/><stop offset="1" stop-color="#1b4aa8"/></linearGradient>
+<linearGradient id="nv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12306a"/><stop offset="1" stop-color="#0a1f44"/></linearGradient>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0a1f44" flood-opacity="0.16"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b4aa8"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker>
+</defs>
+<rect width="1536" height="700" fill="#f4f7fc"/>
+<rect width="1536" height="84" fill="url(#hd)"/>
+<text x="30" y="42" font-size="28" font-weight="700" fill="#ffffff" text-anchor="start">Execution and Approval States</text>
+<text x="30" y="68" font-size="14.5" font-weight="400" fill="#bcd0f5" text-anchor="start">The life of one chat turn, and of a change that waits for the customer</text>
+<rect x="24" y="104" width="1488" height="290" rx="16" fill="#eef3fd" stroke="#9db6e6" stroke-width="1.4" filter="url(#sh)"/>
+<text x="44" y="134" font-size="17" font-weight="700" fill="#0a1f44" text-anchor="start">Execution: one chat turn</text>
+<rect x="44" y="170" width="200" height="84" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<text x="58" y="199" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">PENDING</text>
+<text x="58" y="222" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">The turn has started</text>
+<rect x="276" y="170" width="200" height="84" rx="12" fill="#ffffff" stroke="#b9b3ee" stroke-width="1.6" filter="url(#sh)"/>
+<text x="290" y="199" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">PLANNING</text>
+<text x="290" y="222" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">The LLM is choosing</text>
+<text x="290" y="238" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">tools or writing the answer</text>
+<rect x="508" y="170" width="200" height="84" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<text x="522" y="199" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">APPROVED</text>
+<text x="522" y="222" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Its tool calls were</text>
+<text x="522" y="238" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">accepted</text>
+<rect x="740" y="170" width="200" height="84" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<text x="754" y="199" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">RUNNING</text>
+<text x="754" y="222" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Tools are executing,</text>
+<text x="754" y="238" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">in parallel</text>
+<path d="M246 212 H274" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M478 212 H506" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M710 212 H738" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M840 170 V142 H376 V168" fill="none" stroke="#5b4bc4" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<text x="608" y="136" font-size="12" font-weight="600" fill="#5b4bc4" text-anchor="middle">results go back to the LLM: next round (up to 6)</text>
+<rect x="980" y="150" width="506" height="120" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<text x="998" y="176" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Shortcut</text>
+<text x="998" y="198" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">When the customer confirms a waiting change,</text>
+<text x="998" y="216" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">the turn goes PENDING, APPROVED, RUNNING and ends</text>
+<text x="998" y="234" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">without calling the LLM. A cancel ends as CANCELLED.</text>
+<path d="M376 254 V282 H1216" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="392" y="276" font-size="12" font-weight="600" fill="#1b4aa8" text-anchor="start">final outcome</text>
+<rect x="44" y="300" width="330" height="76" rx="12" fill="#e3f6ee" stroke="#7cc7ab" stroke-width="1.6" filter="url(#sh)"/>
+<text x="58" y="326" font-size="15" font-weight="700" fill="#0f8a5f" text-anchor="start">COMPLETED</text>
+<text x="58" y="348" font-size="11.5" font-weight="400" fill="#55627a" text-anchor="start">All services answered</text>
+<path d="M124 282 V298" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="408" y="300" width="330" height="76" rx="12" fill="#fff3dc" stroke="#e8c27a" stroke-width="1.6" filter="url(#sh)"/>
+<text x="422" y="326" font-size="15" font-weight="700" fill="#a15c07" text-anchor="start">PARTIALLY_COMPLETED</text>
+<text x="422" y="348" font-size="11.5" font-weight="400" fill="#55627a" text-anchor="start">A service was unavailable. The rest is kept</text>
+<text x="422" y="363" font-size="11.5" font-weight="400" fill="#55627a" text-anchor="start">and a note is added</text>
+<path d="M488 282 V298" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="772" y="300" width="330" height="76" rx="12" fill="#fde9e7" stroke="#f0b4ad" stroke-width="1.6" filter="url(#sh)"/>
+<text x="786" y="326" font-size="15" font-weight="700" fill="#b42318" text-anchor="start">FAILED</text>
+<text x="786" y="348" font-size="11.5" font-weight="400" fill="#55627a" text-anchor="start">LLM down, or every service failed</text>
+<path d="M852 282 V298" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="1136" y="300" width="330" height="76" rx="12" fill="#eef1f6" stroke="#c0c8d8" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1150" y="326" font-size="15" font-weight="700" fill="#55627a" text-anchor="start">CANCELLED</text>
+<text x="1150" y="348" font-size="11.5" font-weight="400" fill="#55627a" text-anchor="start">Customer cancelled a waiting change</text>
+<path d="M1216 282 V298" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="24" y="420" width="1488" height="250" rx="16" fill="#fff6e6" stroke="#e8c27a" stroke-width="1.4" filter="url(#sh)"/>
+<text x="44" y="450" font-size="17" font-weight="700" fill="#8a4a06" text-anchor="start">Approval request: a change waiting for the customer</text>
+<rect x="44" y="490" width="220" height="90" rx="12" fill="#ffffff" stroke="#f0d9a8" stroke-width="1.6" filter="url(#sh)"/>
+<text x="58" y="519" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">PENDING</text>
+<text x="58" y="542" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Change stored with its</text>
+<text x="58" y="558" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">preview, nothing changed</text>
+<rect x="360" y="470" width="520" height="42" rx="10" fill="#e3f6ee" stroke="#7cc7ab" stroke-width="1.6" filter="url(#sh)"/>
+<text x="374" y="496" font-size="13.5" font-weight="700" fill="#0f8a5f" text-anchor="start">CONFIRMED</text>
+<text x="486" y="496" font-size="11.5" font-weight="400" fill="#3a4660" text-anchor="start">Customer said yes or pressed Confirm. The change ran once.</text>
+<path d="M300 535 H318 V491 H358" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="360" y="518" width="520" height="42" rx="10" fill="#eef1f6" stroke="#c0c8d8" stroke-width="1.6" filter="url(#sh)"/>
+<text x="374" y="544" font-size="13.5" font-weight="700" fill="#55627a" text-anchor="start">CANCELLED</text>
+<text x="486" y="544" font-size="11.5" font-weight="400" fill="#3a4660" text-anchor="start">Customer said no, or a newer change of the same kind replaced it.</text>
+<path d="M300 535 H318 V539 H358" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="360" y="566" width="520" height="42" rx="10" fill="#fff3dc" stroke="#e8c27a" stroke-width="1.6" filter="url(#sh)"/>
+<text x="374" y="592" font-size="13.5" font-weight="700" fill="#a15c07" text-anchor="start">EXPIRED</text>
+<text x="486" y="592" font-size="11.5" font-weight="400" fill="#3a4660" text-anchor="start">15 minutes passed without an answer.</text>
+<path d="M300 535 H318 V587 H358" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="360" y="614" width="520" height="42" rx="10" fill="#fde9e7" stroke="#f0b4ad" stroke-width="1.6" filter="url(#sh)"/>
+<text x="374" y="640" font-size="13.5" font-weight="700" fill="#b42318" text-anchor="start">FAILED</text>
+<text x="486" y="640" font-size="11.5" font-weight="400" fill="#3a4660" text-anchor="start">Confirmed, but a business rule or service stopped it.</text>
+<path d="M300 535 H318 V635 H358" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="920" y="470" width="566" height="180" rx="12" fill="#ffffff" stroke="#f0d9a8" stroke-width="1.6" filter="url(#sh)"/>
+<text x="940" y="498" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Rules</text>
+<text x="940" y="522" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">A change runs only from a PENDING approval the customer confirmed.</text>
+<text x="940" y="544" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">Claiming an approval uses an optimistic lock, so two clicks run it once.</text>
+<text x="940" y="566" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">Writes are never retried, so a change cannot be applied twice.</text>
+<text x="940" y="588" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">The decision comes from a button or a plain yes. It never passes</text>
+<text x="940" y="606" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">through the LLM.</text>
+<line x1="124" y1="282" x2="376" y2="282" stroke="#1b4aa8" stroke-width="2.4"/></svg>

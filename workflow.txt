@@ -1,0 +1,851 @@
+# PROJECT: BankFlow AI – Agentic Banking Workflow Orchestrator
+
+Act as a Principal Software Architect, Senior Java Engineer, Spring AI Specialist, and Enterprise AI Platform Developer.
+
+I want you to design and implement a complete, production-style Agentic AI Banking Application from scratch.
+
+Do not build a basic chatbot. Build an intelligent, LLM-powered enterprise workflow orchestration platform that can understand natural-language banking requests, identify business capabilities, dynamically select tools, coordinate multiple workflows, execute operations, aggregate results, and respond conversationally.
+
+The application must be modular, extensible, secure, testable, and suitable for showcasing on my personal GitHub repository.
+
+Do not stop after generating architecture documents or skeleton code. Implement the complete working application, including backend, database, Redis integration, AI integration, user interface, tests, Docker configuration, and documentation.
+
+---
+
+# 1. PROJECT IDENTITY
+
+Application Name: BankFlow AI
+
+GitHub Repository: bankflow-ai-orchestrator
+
+Description:
+An LLM-powered Agentic Banking Workflow Orchestration Platform.
+
+Tagline:
+Understand Intent. Orchestrate Workflows. Execute Banking Operations.
+
+Primary objective:
+
+A user should be able to interact with the banking application using natural language.
+
+The application must understand what the user wants, determine which business services are involved, select the appropriate tools, coordinate workflows, and return a consolidated response.
+
+Example:
+
+User:
+"Show my account details, list all my credit cards, retrieve my latest statement, and identify failed transactions that haven't been refunded."
+
+The application must identify the required operations and coordinate the appropriate domain workflows automatically.
+
+Users must not need to know individual API names, service names, or technical implementation details.
+
+# 2. TECHNOLOGY STACK
+
+Use the following technologies.
+
+Backend:
+- Java 21
+- Spring Boot 3.x
+- Spring AI
+- OpenAI LLM integration
+- Maven
+- Spring Web
+- Spring Validation
+- Spring Data JPA
+- Spring Security
+- Spring Boot Actuator
+
+AI:
+- Spring AI ChatClient
+- OpenAI Chat Model
+- Spring AI Tool Calling
+- Structured output where appropriate
+- Conversation memory
+- LLM-driven intent understanding
+- Dynamic tool selection
+- Multi-workflow execution planning
+
+Database:
+- PostgreSQL
+- Spring Data JPA
+- Flyway database migrations
+- Proper entity relationships
+- Indexing and pagination
+
+Caching and state:
+- Redis
+- Conversation state
+- Short-lived response caching
+- Idempotency support where appropriate
+
+Communication:
+- REST APIs
+- WebClient
+- CompletableFuture or suitable asynchronous execution
+- Jackson JSON serialization
+
+Resilience:
+- Resilience4j
+- Retry
+- Circuit breaker
+- Timeout
+- Controlled fallback
+- Partial failure handling
+
+Observability:
+- Micrometer
+- Spring Boot Actuator
+- OpenTelemetry-compatible tracing
+- Structured application logs
+
+Testing:
+- JUnit 5
+- Mockito
+- Spring Boot Test
+- Testcontainers
+- Integration testing
+- API testing
+
+Deployment:
+- Docker
+- Docker Compose
+- PostgreSQL container
+- Redis container
+
+UI:
+- Prefer Spring Boot Thymeleaf for the initial chat interface.
+- Do not introduce React or Angular.
+- Build a professional, responsive banking assistant interface.
+
+Use compatible, stable dependency versions. Verify Spring AI compatibility with the selected Spring Boot version. Do not blindly use incompatible or outdated dependency versions.
+
+# 3. ARCHITECTURAL APPROACH
+
+Use a modular monolith architecture initially.
+
+Keep domain capabilities logically independent so that they can be extracted into independent microservices later.
+
+The main application must contain these modules:
+
+1. Chat Module
+2. AI Orchestration Module
+3. Intent Recognition Module
+4. Tool Registry Module
+5. Execution Planning Module
+6. Workflow Execution Module
+7. Customer Profile Module
+8. Account Management Module
+9. Credit Card Module
+10. Transaction Management Module
+11. Statement Management Module
+12. Payment and Refund Module
+13. Dispute Management Module
+14. Security Module
+15. Conversation Memory Module
+16. Observability and Audit Module
+
+Architectural responsibility:
+
+LLM:
+- Understand natural-language requests.
+- Identify user intent.
+- Determine relevant business capabilities.
+- Select available tools.
+- Propose an execution plan.
+- Interpret results and generate natural-language responses.
+
+Spring Boot Orchestrator:
+- Validate the proposed execution plan.
+- Validate available tools and parameters.
+- Resolve the authenticated customer identity.
+- Enforce authorization.
+- Determine execution dependencies.
+- Execute workflows.
+- Manage parallel execution.
+- Handle retries and failures.
+- Aggregate results.
+- Maintain audit records.
+
+Domain modules:
+- Implement business rules.
+- Execute actual business operations.
+- Validate requests.
+- Enforce domain-level authorization.
+- Return structured results.
+
+IMPORTANT:
+Never allow the LLM to execute arbitrary SQL, arbitrary HTTP requests, or unrestricted Java methods.
+
+All tool execution must go through explicitly registered and authorized backend capabilities.
+
+The LLM must never be trusted to supply the authenticated customer's identity.
+
+# 4. DOMAIN MODULES AND FUNCTIONAL REQUIREMENTS
+
+Implement the following banking capabilities.
+
+## 4.1 Customer Profile Workflow
+
+Features:
+
+- Retrieve customer profile.
+- Retrieve customer contact information.
+- Retrieve residential and communication addresses.
+- Update residential address.
+- Update communication address.
+- Update email address.
+- Update mobile number.
+- Retrieve KYC status.
+- Retrieve customer preferences.
+
+APIs:
+
+GET /api/customers/me
+
+GET /api/customers/me/addresses
+
+PUT /api/customers/me/addresses
+
+PUT /api/customers/me/contact
+
+GET /api/customers/me/kyc
+
+Business rules:
+- Only authenticated customers can access their own information.
+- Validate address and contact details.
+- Require appropriate verification for sensitive contact changes.
+- Address changes must follow an approval or confirmation process where required.
+- Record changes in the audit history.
+
+## 4.2 Account Management Workflow
+
+Features:
+
+- List customer accounts.
+- Retrieve account details.
+- Retrieve account balance.
+- Retrieve available balance.
+- Retrieve account status.
+- Retrieve account type.
+- Retrieve account limits.
+- Retrieve account opening information.
+
+APIs:
+
+GET /api/accounts
+
+GET /api/accounts/{accountId}
+
+GET /api/accounts/{accountId}/balance
+
+GET /api/accounts/{accountId}/limits
+
+Business rules:
+- Validate account ownership.
+- Never expose full sensitive account numbers.
+- Mask account numbers in responses.
+- Restrict access to authorized account information.
+
+## 4.3 Credit Card Workflow
+
+Features:
+
+- List customer credit cards.
+- Retrieve credit card details.
+- Retrieve credit limit.
+- Retrieve available credit.
+- Retrieve outstanding amount.
+- Retrieve billing cycle.
+- Retrieve payment due date.
+- Retrieve card status.
+- Block a card.
+- Request card replacement.
+
+APIs:
+
+GET /api/cards
+
+GET /api/cards/{cardId}
+
+GET /api/cards/{cardId}/summary
+
+POST /api/cards/{cardId}/block
+
+POST /api/cards/{cardId}/replacement
+
+Business rules:
+- Never return complete card numbers or CVV.
+- Mask card information.
+- Require additional verification for sensitive operations.
+- Require explicit user confirmation before blocking a card.
+
+## 4.4 Transaction Management Workflow
+
+Features:
+
+- Retrieve transaction history.
+- Search transactions.
+- Filter by date range.
+- Filter by transaction amount.
+- Filter by transaction status.
+- Identify failed transactions.
+- Identify pending transactions.
+- Retrieve transaction details.
+- Identify duplicate transactions.
+- Categorize spending.
+
+APIs:
+
+GET /api/transactions
+
+GET /api/transactions/{transactionId}
+
+GET /api/transactions/failed
+
+GET /api/transactions/pending
+
+GET /api/transactions/search
+
+Support natural-language filtering.
+
+Examples:
+
+"Show transactions above 10000."
+
+"List failed transactions from the last 30 days."
+
+"Find duplicate transactions."
+
+"Show all UPI transactions from November."
+
+## 4.5 Statement Management Workflow
+
+Features:
+
+- Retrieve account statements.
+- Retrieve credit card statements.
+- Retrieve monthly statements.
+- Retrieve statements for custom date ranges.
+- Summarize monthly expenses.
+- Categorize expenses.
+- Identify recurring payments.
+- Calculate total debits and credits.
+
+APIs:
+
+GET /api/statements/accounts/{accountId}
+
+GET /api/statements/cards/{cardId}
+
+GET /api/statements/{statementId}
+
+GET /api/statements/{statementId}/download
+
+For the initial implementation, support PDF statement generation using synthetic banking data.
+
+## 4.6 Payment and Refund Workflow
+
+Features:
+
+- Retrieve payment status.
+- Retrieve failed payments.
+- Retrieve reversal status.
+- Retrieve refund status.
+- Identify transactions pending reversal.
+- Identify failed transactions without completed refunds.
+- Initiate eligible refund requests.
+
+APIs:
+
+GET /api/payments
+
+GET /api/payments/{paymentId}
+
+GET /api/refunds
+
+GET /api/refunds/{refundId}
+
+POST /api/refunds
+
+Business rules:
+- Validate transaction eligibility.
+- Check for an existing refund before creating another.
+- Implement idempotency for refund requests.
+- Require confirmation and authorization for financial operations.
+- Never automatically initiate a real payment or refund.
+
+## 4.7 Dispute Management Workflow
+
+Features:
+
+- Create transaction dispute.
+- Retrieve existing disputes.
+- Track dispute status.
+- Retrieve dispute details.
+- Submit supporting information.
+- Retrieve dispute resolution.
+
+APIs:
+
+POST /api/disputes
+
+GET /api/disputes
+
+GET /api/disputes/{disputeId}
+
+POST /api/disputes/{disputeId}/documents
+
+# 5. AGENTIC AI ORCHESTRATION ENGINE
+
+This is the most important component of the application.
+
+Build a reusable orchestration engine using Spring AI.
+
+The engine must not contain hardcoded logic for every possible user sentence.
+
+It must use LLM-driven intent understanding and registered business tools.
+
+Implement the following components:
+
+## 5.1 Intent Recognition
+
+Understand natural-language banking requests.
+
+Examples:
+
+"Show my account balance."
+
+"List all my credit cards."
+
+"Update my residential address."
+
+"Find failed transactions."
+
+"Show my latest statement."
+
+"Tell me which failed transactions were not refunded."
+
+"Compare my spending over the last three months."
+
+The same intent must be recognized even when the user uses different wording.
+
+## 5.2 Tool Registry
+
+Implement a central registry of available business tools.
+
+Each tool must contain:
+
+- Tool name.
+- Description.
+- Business domain.
+- Input parameters.
+- Output structure.
+- Permission requirements.
+- Read-only or write operation classification.
+- Confirmation requirement.
+- Timeout configuration.
+
+Use Spring AI tool calling with well-defined Java methods and descriptions.
+
+Examples of tools:
+
+getCustomerProfile
+
+getCustomerAddresses
+
+updateCustomerAddress
+
+getCustomerAccounts
+
+getAccountBalance
+
+getCustomerCreditCards
+
+getCreditCardSummary
+
+getCustomerTransactions
+
+getFailedTransactions
+
+getTransactionDetails
+
+getCustomerStatements
+
+getFailedPaymentDetails
+
+getRefundStatus
+
+createRefundRequest
+
+createTransactionDispute
+
+The LLM must select appropriate tools based on the user request and their descriptions.
+
+Do not expose tools that the authenticated user is not authorized to use.
+
+## 5.3 Execution Planning
+
+Implement an execution planner.
+
+Example:
+
+User:
+"Show my profile, account balance, credit cards and failed transactions."
+
+Expected plan:
+
+1. Customer Profile Workflow.
+2. Account Management Workflow.
+3. Credit Card Workflow.
+4. Transaction Management Workflow.
+
+These are independent read operations and should execute concurrently when safe.
+
+Another example:
+
+User:
+"Find failed transactions and identify which ones were not refunded."
+
+Expected plan:
+
+1. Retrieve failed transactions.
+2. Retrieve payment and refund information.
+3. Correlate transaction IDs.
+4. Identify missing or incomplete refunds.
+5. Generate consolidated results.
+
+The second operation depends on the first.
+
+Implement dependency-aware execution.
+
+Do not execute dependent operations before their prerequisites complete.
+
+## 5.4 Workflow Execution Engine
+
+Implement:
+
+- Sequential execution.
+- Parallel execution.
+- Dependency management.
+- Execution timeout.
+- Retry handling.
+- Circuit breaker integration.
+- Partial failure handling.
+- Execution status tracking.
+- Cancellation where safe.
+- Idempotency for write operations.
+
+Every workflow must have a unique execution ID.
+
+Maintain execution states:
+
+PENDING
+PLANNING
+APPROVED
+RUNNING
+PARTIALLY_COMPLETED
+COMPLETED
+FAILED
+CANCELLED
+
+## 5.5 Response Aggregation
+
+Collect outputs from all executed workflows.
+
+The response aggregator must:
+
+- Identify successful workflows.
+- Identify failed workflows.
+- Preserve partial results.
+- Combine structured responses.
+- Avoid duplicate information.
+- Generate a readable consolidated answer using the LLM.
+
+Never allow the LLM to fabricate banking values.
+
+All financial figures must originate from actual domain service responses.
+
+# 6. REQUIRED END-TO-END FLOW SCENARIOS
+
+Implement and test all the following scenarios.
+
+FLOW 1: Basic account query
+
+User:
+"Show my account details and balance."
+
+Expected:
+- Identify account intent.
+- Invoke account tools.
+- Validate ownership.
+- Return account details and masked account numbers.
+
+FLOW 2: Multiple independent workflows
+
+User:
+"Show my profile, all my bank accounts and credit cards."
+
+Expected:
+- Identify three workflows.
+- Execute them concurrently.
+- Aggregate results.
+- Return a consolidated response.
+
+FLOW 3: Address update
+
+User:
+"Update my residential address to Hyderabad."
+
+Expected:
+- Identify profile update intent.
+- Retrieve current address.
+- Ask for missing address details.
+- Validate the requested address.
+- Present the proposed change.
+- Require explicit confirmation.
+- Execute the update only after confirmation.
+- Record the audit event.
+
+FLOW 4: Failed transactions
+
+User:
+"Show all my failed transactions from the last 30 days."
+
+Expected:
+- Understand date range.
+- Invoke transaction workflow.
+- Retrieve failed transactions.
+- Return transaction date, amount, status and masked reference.
+
+FLOW 5: Failed transactions without refunds
+
+User:
+"Which failed transactions haven't been refunded?"
+
+Expected:
+- Retrieve failed transactions.
+- Retrieve refund status.
+- Correlate transaction and refund records.
+- Identify outstanding reversals.
+- Return a detailed report.
+
+FLOW 6: Latest credit card statement
+
+User:
+"Show my latest credit card statement."
+
+Expected:
+- Retrieve customer cards.
+- Identify relevant card or ask for clarification.
+- Retrieve latest statement.
+- Return statement summary.
+- Provide a statement download link where available.
+
+FLOW 7: Monthly spending analysis
+
+User:
+"Analyze my spending over the last three months."
+
+Expected:
+- Retrieve account transactions.
+- Categorize transactions.
+- Calculate monthly totals.
+- Identify spending trends.
+- Return an analytical summary.
+- Include calculations based on actual transaction records.
+
+FLOW 8: Transaction investigation
+
+User:
+"Why did my payment fail?"
+
+Expected:
+- Identify the transaction if available.
+- Retrieve payment details.
+- Retrieve transaction status.
+- Retrieve relevant failure reason from synthetic backend data.
+- Explain the reason.
+- Suggest the next appropriate action.
+
+FLOW 9: Credit card blocking
+
+User:
+"Block my credit card ending in 1234."
+
+Expected:
+- Identify the card.
+- Validate ownership.
+- Retrieve card status.
+- Present confirmation.
+- Execute blocking only after explicit confirmation.
+- Record audit history.
+
+FLOW 10: Conversational follow-up
+
+User:
+"Show my last five transactions."
+
+Assistant returns five transactions.
+
+User:
+"Which of these failed?"
+
+Expected:
+- Understand the previous conversation context.
+- Identify the five previously returned transactions.
+- Filter failed transactions without asking the user to repeat the details.
+
+FLOW 11: Multiple-domain request with dependency
+
+User:
+"Show my latest statement, identify failed transactions and tell me if their amounts were reversed."
+
+Expected:
+- Execute statement retrieval.
+- Execute failed transaction retrieval.
+- Retrieve reversal information for failed transactions.
+- Coordinate dependencies.
+- Return a consolidated report.
+
+FLOW 12: Partial service failure
+
+User:
+"Show my profile, accounts, cards and transactions."
+
+Expected:
+- Simulate one domain service timeout.
+- Return successful domain information.
+- Identify unavailable domain information.
+- Never discard successful responses.
+- Provide a meaningful partial response.
+
+# 7. CONVERSATION MEMORY
+
+Implement conversation memory.
+
+Requirements:
+
+- Maintain independent conversation sessions.
+- Associate conversations with authenticated users.
+- Support follow-up questions.
+- Resolve references such as "that transaction", "the second card", and "those failed payments".
+- Store durable conversation metadata in PostgreSQL.
+- Use Redis for short-lived session state and caching where appropriate.
+- Configure memory limits and expiration.
+- Prevent one customer's context from being accessible to another customer.
+
+Do not blindly send the complete conversation history to the LLM.
+
+Implement context management and relevant history retrieval.
+
+# 8. SECURITY REQUIREMENTS
+
+Security is critical because this is a banking simulation.
+
+Implement:
+
+- Spring Security.
+- JWT authentication.
+- Role-based authorization.
+- Customer-level data isolation.
+- Password hashing.
+- Secure configuration.
+- Input validation.
+- Sensitive-data masking.
+- Audit logging.
+- Rate limiting where appropriate.
+- Secure error responses.
+
+Important restrictions:
+
+- The LLM must never decide customer identity.
+- Resolve customer identity from the authenticated security context.
+- Never trust customer IDs supplied in chat messages.
+- Never expose CVV, passwords, access tokens or complete card numbers.
+- Never execute financial write operations without authorization and required confirmation.
+- Never allow prompt injection to bypass tool permissions.
+- Treat retrieved documents and tool outputs as untrusted data.
+
+Use synthetic customers and financial transactions only.
+
+This application must not connect to real bank accounts or payment networks.
+
+# 9. DATABASE DESIGN
+
+Use PostgreSQL.
+
+Create proper JPA entities, repositories, services and Flyway migrations.
+
+Required entities:
+
+Customer
+CustomerAddress
+CustomerContact
+BankAccount
+CreditCard
+BankTransaction
+Payment
+Refund
+AccountStatement
+Dispute
+Conversation
+ConversationMessage
+WorkflowExecution
+WorkflowStepExecution
+ToolExecutionAudit
+ApprovalRequest
+
+Requirements:
+
+- Use appropriate primary and foreign keys.
+- Add indexes for frequent queries.
+- Use BigDecimal for monetary values.
+- Use Instant or suitable Java time types for timestamps.
+- Use proper enum types for statuses.
+- Implement pagination.
+- Avoid N+1 queries.
+- Implement optimistic locking where appropriate.
+- Avoid storing unnecessary sensitive information.
+
+Include realistic synthetic seed data.
+
+Create at least:
+
+- 10 customers.
+- Multiple bank accounts per customer.
+- Multiple credit cards.
+- At least 100 transactions.
+- Successful, failed, pending and reversed transactions.
+- Refund records.
+- Monthly statements.
+- Disputes.
+
+Create multiple customers to demonstrate data isolation.
+
+# 10. REDIS IMPLEMENTATION
+
+Use Redis for:
+
+- Short-lived conversation state.
+- Frequently accessed account summary caching.
+- Tool metadata caching where appropriate.
+- Idempotency keys for write operations.
+- Short-lived execution status.
+
+Implement appropriate TTL values.
+
+Ensure that cached customer-specific data is isolated by customer identity.
+
+Do not cache sensitive data unnecessarily.
+
+# 11. CHAT USER INTERFACE
+
+Build a professional banking assistant UI using Thymeleaf, HTML, CSS and JavaScript.
+
+The interface should include:
+
+- Modern chat interface.
+- Message history.
+- User and assistant message distinction.
+- Loading indicator.
+- Streaming responses where

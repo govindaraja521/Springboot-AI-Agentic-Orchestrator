@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 780" width="1536" height="780" font-family="Segoe UI, Inter, Arial, sans-serif">
+<defs>
+<linearGradient id="hd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#071a3a"/><stop offset="1" stop-color="#1b4aa8"/></linearGradient>
+<linearGradient id="nv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12306a"/><stop offset="1" stop-color="#0a1f44"/></linearGradient>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0a1f44" flood-opacity="0.16"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b4aa8"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker>
+</defs>
+<rect width="1536" height="780" fill="#f4f7fc"/>
+<rect width="1536" height="84" fill="url(#hd)"/>
+<text x="30" y="42" font-size="28" font-weight="700" fill="#ffffff" text-anchor="start">How Multiple Flows Run</text>
+<text x="30" y="68" font-size="14.5" font-weight="400" fill="#bcd0f5" text-anchor="start">The LLM names the tools. Independent ones run together, dependent ones run in later rounds.</text>
+<rect x="24" y="104" width="1488" height="290" rx="16" fill="#eaf6f0" stroke="#7cc7ab" stroke-width="1.4" filter="url(#sh)"/>
+<text x="44" y="134" font-size="17" font-weight="700" fill="#0f5a40" text-anchor="start">Independent flows: one round, run at the same time</text>
+<rect x="44" y="180" width="200" height="110" rx="12" fill="#ffffff" stroke="#bfe3d4" stroke-width="1.6" filter="url(#sh)"/>
+<text x="58" y="209" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Customer asks</text>
+<text x="58" y="232" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">"Show my profile, accounts</text>
+<text x="58" y="248" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">and credit cards"</text>
+<rect x="278" y="180" width="190" height="110" rx="12" fill="#ffffff" stroke="#b9b3ee" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="302" cy="204" r="14" fill="#5b4bc4"/>
+<text x="302" y="209" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="326" y="209" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">LLM decides</text>
+<text x="292" y="232" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Names three tools in</text>
+<text x="292" y="248" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">one step. None needs</text>
+<text x="292" y="264" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">another one output</text>
+<rect x="504" y="150" width="340" height="226" rx="14" fill="#ffffff" stroke="#0f8a5f" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#sh)"/>
+<text x="674" y="176" font-size="14.5" font-weight="700" fill="#0f8a5f" text-anchor="middle">Round 1: in parallel</text>
+<rect x="520" y="190" width="308" height="52" rx="12" fill="#e3f6ee" stroke="#bfe3d4" stroke-width="1.6" filter="url(#sh)"/>
+<text x="534" y="219" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">getCustomerProfile</text>
+<rect x="520" y="252" width="308" height="52" rx="12" fill="#e3f6ee" stroke="#bfe3d4" stroke-width="1.6" filter="url(#sh)"/>
+<text x="534" y="281" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">getCustomerAccounts</text>
+<rect x="520" y="314" width="308" height="52" rx="12" fill="#e3f6ee" stroke="#bfe3d4" stroke-width="1.6" filter="url(#sh)"/>
+<text x="534" y="343" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">getCustomerCreditCards</text>
+<text x="814" y="225" font-size="11" font-weight="400" fill="#55627a" text-anchor="end">Profile module</text>
+<text x="814" y="287" font-size="11" font-weight="400" fill="#55627a" text-anchor="end">Accounts module</text>
+<text x="814" y="349" font-size="11" font-weight="400" fill="#55627a" text-anchor="end">Cards module</text>
+<rect x="880" y="180" width="190" height="110" rx="12" fill="#ffffff" stroke="#b9b3ee" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="904" cy="204" r="14" fill="#5b4bc4"/>
+<text x="904" y="209" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="928" y="209" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">LLM writes answer</text>
+<text x="894" y="232" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">From the three real</text>
+<text x="894" y="248" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">results, in one reply</text>
+<rect x="1106" y="160" width="386" height="210" rx="14" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1128" y="188" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Customer sees</text>
+<text x="1128" y="212" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">A short written summary, then</text>
+<rect x="1128" y="228" width="150" height="22" rx="11" fill="#e8eefc"/>
+<text x="1203" y="243" font-size="11.5" font-weight="700" fill="#27408b" text-anchor="middle">Profile table</text>
+<rect x="1128" y="258" width="150" height="22" rx="11" fill="#e8eefc"/>
+<text x="1203" y="273" font-size="11.5" font-weight="700" fill="#27408b" text-anchor="middle">Accounts table</text>
+<rect x="1128" y="288" width="170" height="22" rx="11" fill="#e8eefc"/>
+<text x="1213" y="303" font-size="11.5" font-weight="700" fill="#27408b" text-anchor="middle">Credit cards table</text>
+<text x="1128" y="346" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">One details section per flow that ran.</text>
+<path d="M246 235 H276" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M470 235 H502" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M846 235 H878" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1072 235 H1104" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="24" y="414" width="1488" height="340" rx="16" fill="#fff6e6" stroke="#e8c27a" stroke-width="1.4" filter="url(#sh)"/>
+<text x="44" y="444" font-size="17" font-weight="700" fill="#8a4a06" text-anchor="start">Dependent flows: the second tool needs the first tool output, so it runs in the next round</text>
+<rect x="44" y="490" width="200" height="120" rx="12" fill="#ffffff" stroke="#f0d9a8" stroke-width="1.6" filter="url(#sh)"/>
+<text x="58" y="519" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Customer asks</text>
+<text x="58" y="542" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">"Which failed transactions</text>
+<text x="58" y="558" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">have not been refunded?"</text>
+<rect x="278" y="490" width="190" height="120" rx="12" fill="#ffffff" stroke="#b9b3ee" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="302" cy="514" r="14" fill="#5b4bc4"/>
+<text x="302" y="519" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="326" y="519" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">LLM decides</text>
+<text x="292" y="542" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Needs the failed</text>
+<text x="292" y="558" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">transactions first. It has</text>
+<text x="292" y="574" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">no IDs yet</text>
+<rect x="500" y="466" width="220" height="168" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#sh)"/>
+<text x="610" y="492" font-size="14.5" font-weight="700" fill="#b45309" text-anchor="middle">Round 1</text>
+<rect x="514" y="508" width="192" height="72" rx="12" fill="#fdf0dc" stroke="#f0d9a8" stroke-width="1.6" filter="url(#sh)"/>
+<text x="528" y="537" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">getFailedTransactions</text>
+<text x="528" y="560" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Transactions module</text>
+<rect x="746" y="490" width="180" height="120" rx="12" fill="#ffffff" stroke="#b9b3ee" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="770" cy="514" r="14" fill="#5b4bc4"/>
+<text x="770" y="519" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="794" y="519" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">LLM reads result</text>
+<text x="760" y="542" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Takes the transaction</text>
+<text x="760" y="558" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">IDs and picks the</text>
+<text x="760" y="574" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">next tool</text>
+<rect x="956" y="466" width="236" height="168" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#sh)"/>
+<text x="1074" y="492" font-size="14.5" font-weight="700" fill="#b45309" text-anchor="middle">Round 2</text>
+<rect x="970" y="508" width="208" height="72" rx="12" fill="#fdf0dc" stroke="#f0d9a8" stroke-width="1.6" filter="url(#sh)"/>
+<text x="984" y="537" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">getRefundStatus(IDs)</text>
+<text x="984" y="560" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Payments module</text>
+<rect x="1222" y="490" width="270" height="120" rx="12" fill="#ffffff" stroke="#b9b3ee" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="1246" cy="514" r="14" fill="#5b4bc4"/>
+<text x="1246" y="519" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="1270" y="519" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">LLM writes answer</text>
+<text x="1236" y="542" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Failed transactions with the</text>
+<text x="1236" y="558" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">refund outcome of each,</text>
+<text x="1236" y="574" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">already matched by the tool</text>
+<path d="M246 550 H276" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M470 550 H498" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M722 550 H744" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M928 550 H954" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M1194 550 H1220" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="44" y="650" width="1448" height="84" rx="12" fill="#ffffff" stroke="#f0d9a8" stroke-width="1.6" filter="url(#sh)"/>
+<text x="64" y="678" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Why there is no separate planner</text>
+<text x="64" y="700" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">The order comes from the data. The refund tool cannot be called before the transaction IDs exist, so the LLM can only ask for it after round 1.</text>
+<text x="64" y="718" font-size="12.5" font-weight="400" fill="#55627a" text-anchor="start">The refund tool returns each transaction already matched with its payment, reversal and refund, so the LLM does not match records itself.</text>
+</svg>

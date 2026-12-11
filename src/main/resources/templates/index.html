@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BankFlow AI</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/chat.css}">
+</head>
+<body>
+<div class="shell">
+    <aside class="rail" id="rail">
+        <div class="brand">
+            <span class="logo">B</span>
+            <div>
+                <div class="brand-name">BankFlow <em>AI</em></div>
+                <div class="brand-sub">Private banking assistant</div>
+            </div>
+        </div>
+
+        <section class="profile-card">
+            <div class="avatar" id="avatar">--</div>
+            <div class="who">
+                <div class="who-name" id="whoName">Loading</div>
+                <div class="who-meta" id="whoMeta"></div>
+            </div>
+            <select id="customer" aria-label="Switch demo customer"></select>
+        </section>
+
+        <button id="newChat" class="new-chat">+ New conversation</button>
+
+        <div class="rail-title">Recent conversations</div>
+        <ul id="conversations" class="convs"></ul>
+
+        <details class="demo">
+            <summary>Demo controls</summary>
+            <p>Make a service time out to see how partial results look.</p>
+            <div id="faults" class="faults"></div>
+        </details>
+        <div class="rail-foot">Synthetic data. Not a real bank.</div>
+    </aside>
+
+    <main class="stage">
+        <header class="stage-head">
+            <button id="menuBtn" class="icon-btn menu-only" aria-label="Open menu">&#9776;</button>
+            <div>
+                <h1>Assistant</h1>
+                <div class="secure"><span class="dot"></span> Secure session</div>
+            </div>
+        </header>
+
+        <div id="scroller" class="scroller">
+            <div id="welcome" class="welcome"></div>
+            <div id="messages" class="messages" aria-live="polite"></div>
+        </div>
+
+        <div class="dock">
+            <div id="chips" class="chips"></div>
+            <form id="form" class="composer" autocomplete="off">
+                <input id="input" type="text" maxlength="2000" placeholder="Ask about balances, cards, transactions, statements, refunds..." required>
+                <button id="send" class="send" type="submit" aria-label="Send">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+                </button>
+            </form>
+            <div class="legal">Never enter real card numbers, CVV or passwords. Changes need your confirmation.</div>
+        </div>
+    </main>
+</div>
+<div id="scrim" class="scrim"></div>
+<script th:src="@{/js/chat.js}"></script>
+</body>
+</html>

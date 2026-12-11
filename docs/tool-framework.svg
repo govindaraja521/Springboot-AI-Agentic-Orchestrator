@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 760" width="1536" height="760" font-family="Segoe UI, Inter, Arial, sans-serif">
+<defs>
+<linearGradient id="hd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#071a3a"/><stop offset="1" stop-color="#1b4aa8"/></linearGradient>
+<linearGradient id="nv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12306a"/><stop offset="1" stop-color="#0a1f44"/></linearGradient>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0a1f44" flood-opacity="0.16"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b4aa8"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker>
+</defs>
+<rect width="1536" height="760" fill="#f4f7fc"/>
+<rect width="1536" height="84" fill="url(#hd)"/>
+<text x="30" y="42" font-size="28" font-weight="700" fill="#ffffff" text-anchor="start">Tool Framework</text>
+<text x="30" y="68" font-size="14.5" font-weight="400" fill="#bcd0f5" text-anchor="start">How a banking module plugs its capabilities into the orchestrator without changing it</text>
+<rect x="24" y="104" width="470" height="560" rx="16" fill="#fff6e6" stroke="#e8c27a" stroke-width="1.4" filter="url(#sh)"/>
+<text x="44" y="132" font-size="16" font-weight="700" fill="#0a1f44" text-anchor="start">A domain module (example: Transactions)</text>
+<rect x="44" y="150" width="430" height="96" rx="12" fill="#ffffff" stroke="#f0d9a8" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="68" cy="174" r="14" fill="#b45309"/>
+<text x="68" y="179" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="92" y="179" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">TransactionTools</text>
+<text x="58" y="202" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Implements ToolProvider. Declares each tool in a few</text>
+<text x="58" y="218" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">lines: name, description, parameter schema,</text>
+<text x="58" y="234" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">read or write, then a lambda that calls the service</text>
+<rect x="44" y="286" width="430" height="96" rx="12" fill="#ffffff" stroke="#f0d9a8" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="68" cy="310" r="14" fill="#b45309"/>
+<text x="68" y="315" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="92" y="315" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">SimpleTool / ToolDefinition</text>
+<text x="58" y="338" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">ToolSpec: name, description, domain, schema,</text>
+<text x="58" y="354" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">readOnly, requiresConfirmation, timeout.</text>
+<text x="58" y="370" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">execute() runs it. preview() is for write tools.</text>
+<rect x="44" y="422" width="430" height="84" rx="12" fill="#ffffff" stroke="#f0d9a8" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="68" cy="446" r="14" fill="#b45309"/>
+<text x="68" y="451" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="92" y="451" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">TransactionService</text>
+<text x="58" y="474" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Business rules and queries. Always takes the</text>
+<text x="58" y="490" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">customerId, and checks ownership.</text>
+<rect x="44" y="546" width="430" height="84" rx="12" fill="#ffffff" stroke="#f0d9a8" stroke-width="1.6" filter="url(#sh)"/>
+<circle cx="68" cy="570" r="14" fill="#b45309"/>
+<text x="68" y="575" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="92" y="575" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Repository  to  PostgreSQL</text>
+<text x="58" y="598" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Spring Data JPA, filtered by customer.</text>
+<path d="M259 248 V284" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M259 384 V420" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M259 508 V544" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="530" y="104" width="440" height="560" rx="16" fill="#eaf2ff" stroke="#9db6e6" stroke-width="1.4" filter="url(#sh)"/>
+<text x="550" y="132" font-size="16" font-weight="700" fill="#0a1f44" text-anchor="start">Tool framework (shared)</text>
+<rect x="550" y="150" width="400" height="96" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<text x="564" y="179" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">ToolRegistry</text>
+<text x="564" y="202" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Collects every ToolProvider bean at startup.</text>
+<text x="564" y="218" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Finds a tool by name. Produces the tool list</text>
+<text x="564" y="234" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">sent to the LLM.</text>
+<rect x="550" y="286" width="400" height="84" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<text x="564" y="315" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">ToolArgumentValidator</text>
+<text x="564" y="338" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Checks types, enums, dates, unknown fields.</text>
+<text x="564" y="354" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Drops any customerId from the LLM.</text>
+<rect x="550" y="410" width="400" height="84" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<text x="564" y="439" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">ToolContext</text>
+<text x="564" y="462" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">customerId, conversationId, executionId.</text>
+<text x="564" y="478" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Trusted values set by the system, not the LLM.</text>
+<rect x="550" y="534" width="400" height="96" rx="12" fill="#ffffff" stroke="#9db6e6" stroke-width="1.6" filter="url(#sh)"/>
+<text x="564" y="563" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Schema builder</text>
+<text x="564" y="586" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Small helper to declare JSON-schema parameters:</text>
+<text x="564" y="602" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">string, date, integer, enum, array, required.</text>
+<rect x="1006" y="104" width="506" height="560" rx="16" fill="#f3efff" stroke="#b9b3ee" stroke-width="1.4" filter="url(#sh)"/>
+<text x="1026" y="132" font-size="16" font-weight="700" fill="#0a1f44" text-anchor="start">Orchestrator core (never changes)</text>
+<rect x="1026" y="150" width="466" height="84" rx="12" fill="#ffffff" stroke="#d7d2f5" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1040" y="179" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Orchestrator</text>
+<text x="1040" y="202" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Sends the tool list to the LLM, receives tool calls,</text>
+<text x="1040" y="218" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">loops until the LLM answers.</text>
+<rect x="1026" y="262" width="466" height="96" rx="12" fill="#ffffff" stroke="#d7d2f5" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1040" y="291" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">ToolExecutor</text>
+<text x="1040" y="314" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Looks up, validates, runs read tools in parallel with</text>
+<text x="1040" y="330" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">timeout, retry and circuit breaker. Turns write tools</text>
+<text x="1040" y="346" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">into pending approvals.</text>
+<rect x="1026" y="386" width="466" height="84" rx="12" fill="#ffffff" stroke="#d7d2f5" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1040" y="415" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">ApprovalService and ConfirmationService</text>
+<text x="1040" y="438" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">Hold a change until the customer confirms,</text>
+<text x="1040" y="454" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">then run it once.</text>
+<rect x="1026" y="498" width="466" height="132" rx="12" fill="#ffffff" stroke="#d7d2f5" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1040" y="527" font-size="14.5" font-weight="700" fill="#0a1f44" text-anchor="start">Resilience, audit, tracking</text>
+<text x="1040" y="550" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">ResilienceProvider: one circuit breaker per domain.</text>
+<text x="1040" y="566" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">AuditService: who called which tool.</text>
+<text x="1040" y="582" font-size="12" font-weight="400" fill="#55627a" text-anchor="start">ExecutionTracker: status and steps per turn.</text>
+<path d="M476 198 H548" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="482" y="190" font-size="11.5" font-weight="600" fill="#b45309" text-anchor="start">registers</text>
+<path d="M952 198 V198 H1024" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="958" y="190" font-size="11.5" font-weight="600" fill="#1b4aa8" text-anchor="start">tool list</text>
+<path d="M1024 320 H952" fill="none" stroke="#1b4aa8" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="962" y="312" font-size="11.5" font-weight="600" fill="#1b4aa8" text-anchor="start">validate</text>
+<path d="M1026 345 H988 V392 H512 V334 H478" fill="none" stroke="#5b4bc4" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="700" y="386" font-size="11.5" font-weight="600" fill="#5b4bc4" text-anchor="start">execute()</text>
+<rect x="24" y="684" width="1488" height="56" rx="12" fill="#0a1f44" stroke="#0a1f44" stroke-width="1" filter="url(#sh)"/>
+<text x="768" y="718" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">To add a service: create a package with a ToolProvider bean and its service. Nothing in the orchestrator changes.</text>
+</svg>

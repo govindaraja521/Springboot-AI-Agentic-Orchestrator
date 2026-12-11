@@ -1,0 +1,44 @@
+# BankFlow AI: application + PostgreSQL + Redis.
+# Usage:  set OPEN_AI_PASS_KEY=<your key>   then   docker compose up --build
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: bankflow_db
+      POSTGRES_USER: bankflow
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-bankflow}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bankflow -d bankflow_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      OPEN_AI_PASS_KEY: ${OPEN_AI_PASS_KEY:?set OPEN_AI_PASS_KEY}
+      DB_URL: jdbc:postgresql://postgres:5432/bankflow_db
+      DB_USERNAME: bankflow
+      DB_PASSWORD: ${DB_PASSWORD:-bankflow}
+      REDIS_ENABLED: "true"
+      REDIS_HOST: redis
+    ports:
+      - "8085:8085"
+
+volumes:
+  pgdata:
